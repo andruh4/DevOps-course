@@ -16,5 +16,11 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m unittest discover -s tests -p test_app.py -v
-      # K3-03: add the command which actually runs tests/test_app.py.
-  # K3-04: add a separate build job, needs: test, checkout and docker build.
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -f lab/Dockerfile -t devops-student:${{ github.sha }} lab     
