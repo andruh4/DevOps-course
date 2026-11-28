@@ -23,4 +23,4 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Build Docker image
-        run: docker build -f lab/Dockerfile -t devops-student:${{ github.sha }} lab     
+        run: -f lab/MissingDockerfile -t devops-student:${{ github.sha }} lab     
